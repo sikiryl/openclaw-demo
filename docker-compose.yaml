@@ -1,0 +1,118 @@
+services:
+  # ==========================================
+  #  1. พนักงานประจำ: OpenClaw AI Bot (Gateway)
+  # ==========================================
+  openclaw-bot:
+    image: ghcr.io/openclaw/openclaw
+    container_name: production-ai-bot
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      HOME: /home/node
+      OPENCLAW_HOME: /home/node
+      OPENCLAW_STATE_DIR: /home/node/.openclaw
+      OPENCLAW_CONFIG_PATH: /home/node/.openclaw/openclaw.json
+      OPENCLAW_CONFIG_DIR: /home/node/.openclaw
+      OPENCLAW_WORKSPACE_DIR: /home/node/.openclaw/workspace
+      OPENCLAW_GATEWAY_TOKEN: ${OPENCLAW_GATEWAY_TOKEN:-}
+      OPENCLAW_GATEWAY_BIND: lan
+      OPENCLAW_GATEWAY_PORT: 18789
+      OLLAMA_API_KEY: ${OLLAMA_API_KEY:-ollama-local}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen3:8b}
+      OLLAMA_IMAGE_MODEL: ${OLLAMA_IMAGE_MODEL:-x/flux2-klein:4b-fp8}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      OPENCLAW_DISABLE_BONJOUR: "1"
+      TZ: UTC
+    volumes:
+      # config และ state ของ OpenClaw (persist ข้าม restart)
+      - ./.openclaw:/home/node/.openclaw
+      # พื้นที่เก็บความจำของบอท (ปิดเครื่องก็ไม่หาย)
+      - ./workspace:/home/node/.openclaw/workspace
+      # โฟลเดอร์เก็บความสามารถ (Python Skills ที่ผู้เรียนเพิ่งเขียน)
+      - ./skills:/home/node/.openclaw/workspace/skills
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "18789:18789"          # OpenClaw Control UI (http://localhost:18789)
+    cpus: 0.5                  # ใช้ CPU ได้สูงสุดแค่ครึ่งคอร์ (ใช้ได้กับ docker compose)
+    mem_limit: 1536m           # 512m ทำให้ CLI/exec OOM; gateway + ollama calls ต้องการมากกว่า
+    command:
+      - node
+      - dist/index.js
+      - gateway
+      - --bind
+      - lan
+      - --port
+      - "18789"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:18789/healthz').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ==========================================
+  #  2. ศูนย์บัญชาการ: ClawBridge Dashboard UI (เดิม)
+  # ==========================================
+  # bot-dashboard:
+  #   image: ghcr.io/dreamwing/clawbridge:latest
+  #   container_name: openclaw-monitor-ui
+  #   restart: unless-stopped
+  #   ports:
+  #     - "3000:3000"
+  #   environment:
+  #     ACCESS_KEY: ${DASHBOARD_ACCESS_KEY:-openclaw-demo}
+  #     OPENCLAW_STATE_DIR: /openclaw
+  #     OPENCLAW_WORKSPACE: /openclaw/workspace
+  #   volumes:
+  #     - ./.openclaw:/openclaw:ro
+  #     - ./workspace:/openclaw/workspace:ro
+  #     - /var/run/docker.sock:/var/run/docker.sock:ro
+  #   depends_on:
+  #     openclaw-bot:
+  #       condition: service_healthy
+
+  # ==========================================
+  #  2. ศูนย์บัญชาการ: OpenClaw Dashboard
+  #     https://github.com/tugcantopaloglu/openclaw-dashboard
+  # ==========================================
+  bot-dashboard:
+    #https://github.com/tugcantopaloglu/openclaw-dashboard
+    image: openclaw-dashboard:local
+    build:
+      context: ./dashboard
+    container_name: openclaw-monitor-ui
+    restart: unless-stopped
+    # dashboard รันเป็น user node ต้องอยู่ใน group เดียวกับ docker.sock บน host
+    group_add:
+      - "${DOCKER_GID:-991}"
+    ports:
+      - "3000:3001"            # dashboard ใน container ฟังพอร์ต 3001
+    environment:
+      DASHBOARD_PORT: 3001
+      DASHBOARD_ALLOW_HTTP: "true"
+      WORKSPACE_DIR: /app/workspace
+      OPENCLAW_DIR: /home/node/.openclaw
+      OPENCLAW_AGENT: planner
+      OPENCLAW_AGENTS: planner,executor
+      DASHBOARD_ACTIVE_WINDOW_MS: "600000"
+      # Services Status: ตรวจจาก Docker container แทน systemd
+      DASHBOARD_SERVICES_MODE: docker
+      OPENCLAW_CONTAINER: production-ai-bot
+      DASHBOARD_CONTAINER: openclaw-monitor-ui
+      GATEWAY_HEALTH_URL: http://openclaw-bot:18789/healthz
+    volumes:
+      - ./.openclaw:/home/node/.openclaw:ro
+      # workspace ทั้งหมด (planner/, executor/, scripts/, exports/, data/)
+      - ./workspace:/app/workspace
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    depends_on:
+      openclaw-bot:
+        condition: service_healthy

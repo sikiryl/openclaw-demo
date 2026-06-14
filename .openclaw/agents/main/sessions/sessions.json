@@ -1,0 +1,670 @@
+{
+  "agent:main:main": {
+    "sessionId": "f1fb4f8c-0364-4fed-932c-32efa51b5e12",
+    "updatedAt": 1781373557718,
+    "sessionStartedAt": 1781357306350,
+    "systemSent": true,
+    "abortedLastRun": false,
+    "chatType": "direct",
+    "sessionFile": "/home/node/.openclaw/agents/main/sessions/f1fb4f8c-0364-4fed-932c-32efa51b5e12.jsonl",
+    "compactionCount": 0,
+    "skillsSnapshot": {
+      "skills": [
+        {
+          "name": "browser-automation"
+        },
+        {
+          "name": "canvas"
+        },
+        {
+          "name": "diagram-maker"
+        },
+        {
+          "name": "healthcheck"
+        },
+        {
+          "name": "meme-maker",
+          "requiredEnv": []
+        },
+        {
+          "name": "node-connect"
+        },
+        {
+          "name": "node-inspect-debugger",
+          "requiredEnv": []
+        },
+        {
+          "name": "notion",
+          "primaryEnv": "NOTION_API_TOKEN",
+          "requiredEnv": []
+        },
+        {
+          "name": "python-debugpy",
+          "requiredEnv": []
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "spike"
+        },
+        {
+          "name": "taskflow"
+        },
+        {
+          "name": "taskflow-inbox-triage"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "version": 0,
+      "promptRef": {
+        "version": 1,
+        "algorithm": "sha256",
+        "hash": "6108600380d24656d1b550aec8d34bc54bce1efbab2648d08bbbced308628555",
+        "bytes": 4552
+      }
+    },
+    "status": "done",
+    "startedAt": 1781373534140,
+    "contextTokens": 40960,
+    "systemPromptReport": {
+      "source": "run",
+      "generatedAt": 1781373533537,
+      "sessionId": "f1fb4f8c-0364-4fed-932c-32efa51b5e12",
+      "sessionKey": "agent:main:main",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "workspaceDir": "/home/node/.openclaw/workspace",
+      "bootstrapMaxChars": 20000,
+      "bootstrapTotalMaxChars": 60000,
+      "bootstrapTruncation": {
+        "warningMode": "always",
+        "warningShown": false,
+        "truncatedFiles": 0,
+        "nearLimitFiles": 0,
+        "totalNearLimit": false
+      },
+      "sandbox": {
+        "mode": "off",
+        "sandboxed": false
+      },
+      "systemPrompt": {
+        "chars": 26409,
+        "hash": "51329acd5fc6b9e6f35b6ea7bc267f36d1a0fb2480527a1252adf542b79b4e03",
+        "projectContextChars": 12450,
+        "nonProjectContextChars": 13959
+      },
+      "injectedWorkspaceFiles": [
+        {
+          "name": "AGENTS.md",
+          "path": "/home/node/.openclaw/workspace/AGENTS.md",
+          "missing": false,
+          "rawChars": 8048,
+          "injectedChars": 8048,
+          "truncated": false
+        },
+        {
+          "name": "SOUL.md",
+          "path": "/home/node/.openclaw/workspace/SOUL.md",
+          "missing": false,
+          "rawChars": 1892,
+          "injectedChars": 1892,
+          "truncated": false
+        },
+        {
+          "name": "TOOLS.md",
+          "path": "/home/node/.openclaw/workspace/TOOLS.md",
+          "missing": false,
+          "rawChars": 910,
+          "injectedChars": 910,
+          "truncated": false
+        },
+        {
+          "name": "IDENTITY.md",
+          "path": "/home/node/.openclaw/workspace/IDENTITY.md",
+          "missing": false,
+          "rawChars": 693,
+          "injectedChars": 693,
+          "truncated": false
+        },
+        {
+          "name": "USER.md",
+          "path": "/home/node/.openclaw/workspace/USER.md",
+          "missing": false,
+          "rawChars": 534,
+          "injectedChars": 534,
+          "truncated": false
+        },
+        {
+          "name": "HEARTBEAT.md",
+          "path": "/home/node/.openclaw/workspace/HEARTBEAT.md",
+          "missing": false,
+          "rawChars": 330,
+          "injectedChars": 330,
+          "truncated": false
+        }
+      ],
+      "skills": {
+        "promptChars": 4550,
+        "hash": "54fa72ac164d997352963cc24215fc6e65d35c72a303daef31b6228ac096dcac",
+        "entries": [
+          {
+            "name": "browser-automation",
+            "blockChars": 371
+          },
+          {
+            "name": "canvas",
+            "blockChars": 275
+          },
+          {
+            "name": "diagram-maker",
+            "blockChars": 278
+          },
+          {
+            "name": "healthcheck",
+            "blockChars": 290
+          },
+          {
+            "name": "meme-maker",
+            "blockChars": 263
+          },
+          {
+            "name": "node-connect",
+            "blockChars": 293
+          },
+          {
+            "name": "node-inspect-debugger",
+            "blockChars": 289
+          },
+          {
+            "name": "notion",
+            "blockChars": 284
+          },
+          {
+            "name": "python-debugpy",
+            "blockChars": 277
+          },
+          {
+            "name": "skill-creator",
+            "blockChars": 271
+          },
+          {
+            "name": "spike",
+            "blockChars": 263
+          },
+          {
+            "name": "taskflow",
+            "blockChars": 293
+          },
+          {
+            "name": "taskflow-inbox-triage",
+            "blockChars": 303
+          },
+          {
+            "name": "weather",
+            "blockChars": 301
+          }
+        ]
+      },
+      "tools": {
+        "listChars": 0,
+        "schemaChars": 8803,
+        "entries": [
+          {
+            "name": "read",
+            "summaryChars": 298,
+            "summaryHash": "f8a1d7cf1ecfe02b1b5865c93387e6a5891e5079117b4fe18614b6f912521727",
+            "schemaChars": 304,
+            "schemaHash": "134f19bcabe3e29d63c5cebb38f1d2556759fd08adad6bc90a4b4d3cd1fb8441",
+            "propertiesCount": 3
+          },
+          {
+            "name": "write",
+            "summaryChars": 127,
+            "summaryHash": "cdb1c46027b22d1f1b923b47bfe297821d9fe589a9f9d92994961948060a4d89",
+            "schemaChars": 225,
+            "schemaHash": "e98a2484f667cf7c22d76ca103bf2022bf9113dc63fe38b899e71c328cb1e833",
+            "propertiesCount": 2
+          },
+          {
+            "name": "apply_patch",
+            "summaryChars": 132,
+            "summaryHash": "432bf38688a4f011d2b765a441ac07e1fdfa9faf2051679adee04abcd9332d93",
+            "schemaChars": 153,
+            "schemaHash": "05521268363ff4f191472c90d69ef08a503ba9acf1d2febc50b3ee68db32ab65",
+            "propertiesCount": 1
+          },
+          {
+            "name": "exec",
+            "summaryChars": 446,
+            "summaryHash": "369f5e5e195c647ab1e3cfad282e6d25488d4b9fe269f1157e273a546ca80295",
+            "schemaChars": 1283,
+            "schemaHash": "2608ea36cf51376859b7204cda1bf1a2507134eb542097b9e8dbc8af617f216b",
+            "propertiesCount": 12
+          },
+          {
+            "name": "message",
+            "summaryChars": 113,
+            "summaryHash": "5eb538ed8e193917e78cb350981f237628619d89339470a7346090e27d355efe",
+            "schemaChars": 5877,
+            "schemaHash": "7c39bbba8422404582d44277010c8d3f19fd3dd97cec6bccd387cd831e5ea4df",
+            "propertiesCount": 109
+          },
+          {
+            "name": "sessions_list",
+            "summaryChars": 135,
+            "summaryHash": "c7e411ae02e3adff5504aaee48f02d262a8abb9152558a3172aae289e3b05faf",
+            "schemaChars": 435,
+            "schemaHash": "c29c6b82c36a2d95a88c8944f129929b2621ee2af6d17b2ab101d4d7e9633d89",
+            "propertiesCount": 9
+          },
+          {
+            "name": "sessions_history",
+            "summaryChars": 117,
+            "summaryHash": "f5d45b76f11a8ac63cc45d456fb6f675f0b1a2e191feb9671924cb5830058f03",
+            "schemaChars": 162,
+            "schemaHash": "ac33b8af2252262afe479236046f5a04bc018f1fcf24d1a8bf32743f0e867598",
+            "propertiesCount": 3
+          },
+          {
+            "name": "sessions_send",
+            "summaryChars": 282,
+            "summaryHash": "061e9ef3487676bb2a4fd4c0336bd973aaab5eea0725e7443c4cb17518cd1e78",
+            "schemaChars": 275,
+            "schemaHash": "f1fbaa412fe6b6aee102234c87c5aa140f39c9086f9bae6e1e9691309a602ffb",
+            "propertiesCount": 5
+          },
+          {
+            "name": "session_status",
+            "summaryChars": 278,
+            "summaryHash": "71177e543dc6235bad4b1a26761995681dcec27ab58dcb4f4f8a7fc9a7b2b5aa",
+            "schemaChars": 89,
+            "schemaHash": "d2995f3d69d126e98ac93eec3c2a9fe5556925bd7979a8e4b6b5a2bf62d329dd",
+            "propertiesCount": 2
+          }
+        ]
+      },
+      "currentTurn": {
+        "promptChars": 549,
+        "runtimeContextChars": 0
+      }
+    },
+    "inputTokens": 10738,
+    "outputTokens": 45,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "estimatedCostUsd": 0,
+    "totalTokensFresh": true,
+    "pendingFinalDelivery": true,
+    "pendingFinalDeliveryText": "The channel `@heartbeat` could not be resolved to a numeric chat ID. Please ensure that the channel handle is correct or provide the numeric chat ID for `@heartbeat` so I can send the heartbeat poll properly.",
+    "pendingFinalDeliveryCreatedAt": 1781371744768,
+    "totalTokens": 10738,
+    "lastInteractionAt": 1781373557709,
+    "pendingFinalDeliveryLastAttemptAt": 1781373529981,
+    "pendingFinalDeliveryAttemptCount": 1,
+    "pendingFinalDeliveryLastError": null,
+    "endedAt": 1781373557553,
+    "runtimeMs": 23413,
+    "modelProvider": "ollama",
+    "model": "qwen3:8b",
+    "agentHarnessId": "openclaw",
+    "contextBudgetStatus": {
+      "schemaVersion": 1,
+      "source": "pre-prompt-estimate",
+      "updatedAt": 1781373534047,
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "route": "fits",
+      "shouldCompact": false,
+      "estimatedPromptTokens": 10386,
+      "contextTokenBudget": 40960,
+      "promptBudgetBeforeReserve": 24576,
+      "reserveTokens": 16384,
+      "effectiveReserveTokens": 16384,
+      "remainingPromptBudgetTokens": 14190,
+      "overflowTokens": 0,
+      "toolResultReducibleChars": 0,
+      "messageCount": 28,
+      "unwindowedMessageCount": 28,
+      "sessionId": "f1fb4f8c-0364-4fed-932c-32efa51b5e12"
+    }
+  },
+  "agent:main:telegram:direct:1890857377": {
+    "origin": {
+      "label": "telegram:1890857377",
+      "provider": "telegram",
+      "surface": "telegram",
+      "chatType": "direct",
+      "from": "telegram:1890857377",
+      "to": "telegram:1890857377",
+      "accountId": "default"
+    },
+    "sessionId": "7b8e1425-b667-44d1-8a0e-eba2a382d6a8",
+    "updatedAt": 1781369891301,
+    "sessionStartedAt": 1781369450772,
+    "lastInteractionAt": 1781369880782,
+    "systemSent": true,
+    "abortedLastRun": false,
+    "usageFamilyKey": "agent:main:telegram:direct:1890857377",
+    "usageFamilySessionIds": [
+      "59579c50-048b-434c-9a14-3575b53a5080",
+      "43a65526-a563-4098-bd50-6fdb355aad89",
+      "7b8e1425-b667-44d1-8a0e-eba2a382d6a8"
+    ],
+    "chatType": "direct",
+    "route": {
+      "channel": "telegram",
+      "accountId": "default",
+      "target": {
+        "to": "telegram:1890857377"
+      }
+    },
+    "deliveryContext": {
+      "channel": "telegram",
+      "to": "telegram:1890857377",
+      "accountId": "default"
+    },
+    "lastChannel": "telegram",
+    "lastTo": "telegram:1890857377",
+    "lastAccountId": "default",
+    "sessionFile": "/home/node/.openclaw/agents/main/sessions/7b8e1425-b667-44d1-8a0e-eba2a382d6a8.jsonl",
+    "compactionCount": 0,
+    "modelProvider": "ollama",
+    "model": "qwen3:8b",
+    "systemPromptReport": {
+      "source": "run",
+      "generatedAt": 1781369881042,
+      "sessionId": "7b8e1425-b667-44d1-8a0e-eba2a382d6a8",
+      "sessionKey": "agent:main:telegram:direct:1890857377",
+      "provider": "ollama",
+      "model": "qwen3:8b",
+      "workspaceDir": "/home/node/.openclaw/workspace",
+      "bootstrapMaxChars": 20000,
+      "bootstrapTotalMaxChars": 60000,
+      "bootstrapTruncation": {
+        "warningMode": "always",
+        "warningShown": false,
+        "truncatedFiles": 0,
+        "nearLimitFiles": 0,
+        "totalNearLimit": false
+      },
+      "sandbox": {
+        "mode": "off",
+        "sandboxed": false
+      },
+      "systemPrompt": {
+        "chars": 26449,
+        "hash": "5b8353c679b4e1710ea1ba71d57a5b5a76c04dae9b3089e73e78c228fe537275",
+        "projectContextChars": 12450,
+        "nonProjectContextChars": 13999
+      },
+      "injectedWorkspaceFiles": [
+        {
+          "name": "AGENTS.md",
+          "path": "/home/node/.openclaw/workspace/AGENTS.md",
+          "missing": false,
+          "rawChars": 8048,
+          "injectedChars": 8048,
+          "truncated": false
+        },
+        {
+          "name": "SOUL.md",
+          "path": "/home/node/.openclaw/workspace/SOUL.md",
+          "missing": false,
+          "rawChars": 1892,
+          "injectedChars": 1892,
+          "truncated": false
+        },
+        {
+          "name": "TOOLS.md",
+          "path": "/home/node/.openclaw/workspace/TOOLS.md",
+          "missing": false,
+          "rawChars": 910,
+          "injectedChars": 910,
+          "truncated": false
+        },
+        {
+          "name": "IDENTITY.md",
+          "path": "/home/node/.openclaw/workspace/IDENTITY.md",
+          "missing": false,
+          "rawChars": 693,
+          "injectedChars": 693,
+          "truncated": false
+        },
+        {
+          "name": "USER.md",
+          "path": "/home/node/.openclaw/workspace/USER.md",
+          "missing": false,
+          "rawChars": 534,
+          "injectedChars": 534,
+          "truncated": false
+        },
+        {
+          "name": "HEARTBEAT.md",
+          "path": "/home/node/.openclaw/workspace/HEARTBEAT.md",
+          "missing": false,
+          "rawChars": 330,
+          "injectedChars": 330,
+          "truncated": false
+        }
+      ],
+      "skills": {
+        "promptChars": 4550,
+        "hash": "54fa72ac164d997352963cc24215fc6e65d35c72a303daef31b6228ac096dcac",
+        "entries": [
+          {
+            "name": "browser-automation",
+            "blockChars": 371
+          },
+          {
+            "name": "canvas",
+            "blockChars": 275
+          },
+          {
+            "name": "diagram-maker",
+            "blockChars": 278
+          },
+          {
+            "name": "healthcheck",
+            "blockChars": 290
+          },
+          {
+            "name": "meme-maker",
+            "blockChars": 263
+          },
+          {
+            "name": "node-connect",
+            "blockChars": 293
+          },
+          {
+            "name": "node-inspect-debugger",
+            "blockChars": 289
+          },
+          {
+            "name": "notion",
+            "blockChars": 284
+          },
+          {
+            "name": "python-debugpy",
+            "blockChars": 277
+          },
+          {
+            "name": "skill-creator",
+            "blockChars": 271
+          },
+          {
+            "name": "spike",
+            "blockChars": 263
+          },
+          {
+            "name": "taskflow",
+            "blockChars": 293
+          },
+          {
+            "name": "taskflow-inbox-triage",
+            "blockChars": 303
+          },
+          {
+            "name": "weather",
+            "blockChars": 301
+          }
+        ]
+      },
+      "tools": {
+        "listChars": 0,
+        "schemaChars": 10791,
+        "entries": [
+          {
+            "name": "read",
+            "summaryChars": 298,
+            "summaryHash": "f8a1d7cf1ecfe02b1b5865c93387e6a5891e5079117b4fe18614b6f912521727",
+            "schemaChars": 304,
+            "schemaHash": "134f19bcabe3e29d63c5cebb38f1d2556759fd08adad6bc90a4b4d3cd1fb8441",
+            "propertiesCount": 3
+          },
+          {
+            "name": "write",
+            "summaryChars": 127,
+            "summaryHash": "cdb1c46027b22d1f1b923b47bfe297821d9fe589a9f9d92994961948060a4d89",
+            "schemaChars": 225,
+            "schemaHash": "e98a2484f667cf7c22d76ca103bf2022bf9113dc63fe38b899e71c328cb1e833",
+            "propertiesCount": 2
+          },
+          {
+            "name": "apply_patch",
+            "summaryChars": 132,
+            "summaryHash": "432bf38688a4f011d2b765a441ac07e1fdfa9faf2051679adee04abcd9332d93",
+            "schemaChars": 153,
+            "schemaHash": "05521268363ff4f191472c90d69ef08a503ba9acf1d2febc50b3ee68db32ab65",
+            "propertiesCount": 1
+          },
+          {
+            "name": "exec",
+            "summaryChars": 446,
+            "summaryHash": "369f5e5e195c647ab1e3cfad282e6d25488d4b9fe269f1157e273a546ca80295",
+            "schemaChars": 1283,
+            "schemaHash": "2608ea36cf51376859b7204cda1bf1a2507134eb542097b9e8dbc8af617f216b",
+            "propertiesCount": 12
+          },
+          {
+            "name": "message",
+            "summaryChars": 113,
+            "summaryHash": "5eb538ed8e193917e78cb350981f237628619d89339470a7346090e27d355efe",
+            "schemaChars": 7865,
+            "schemaHash": "9fbcff7d96059b457258ec8ea1acc3731cb0209cccb187754e707d6f000c1133",
+            "propertiesCount": 111
+          },
+          {
+            "name": "sessions_list",
+            "summaryChars": 135,
+            "summaryHash": "c7e411ae02e3adff5504aaee48f02d262a8abb9152558a3172aae289e3b05faf",
+            "schemaChars": 435,
+            "schemaHash": "c29c6b82c36a2d95a88c8944f129929b2621ee2af6d17b2ab101d4d7e9633d89",
+            "propertiesCount": 9
+          },
+          {
+            "name": "sessions_history",
+            "summaryChars": 117,
+            "summaryHash": "f5d45b76f11a8ac63cc45d456fb6f675f0b1a2e191feb9671924cb5830058f03",
+            "schemaChars": 162,
+            "schemaHash": "ac33b8af2252262afe479236046f5a04bc018f1fcf24d1a8bf32743f0e867598",
+            "propertiesCount": 3
+          },
+          {
+            "name": "sessions_send",
+            "summaryChars": 282,
+            "summaryHash": "061e9ef3487676bb2a4fd4c0336bd973aaab5eea0725e7443c4cb17518cd1e78",
+            "schemaChars": 275,
+            "schemaHash": "f1fbaa412fe6b6aee102234c87c5aa140f39c9086f9bae6e1e9691309a602ffb",
+            "propertiesCount": 5
+          },
+          {
+            "name": "session_status",
+            "summaryChars": 278,
+            "summaryHash": "71177e543dc6235bad4b1a26761995681dcec27ab58dcb4f4f8a7fc9a7b2b5aa",
+            "schemaChars": 89,
+            "schemaHash": "d2995f3d69d126e98ac93eec3c2a9fe5556925bd7979a8e4b6b5a2bf62d329dd",
+            "propertiesCount": 2
+          }
+        ]
+      },
+      "currentTurn": {
+        "kind": "user_request",
+        "promptChars": 1137,
+        "runtimeContextChars": 0
+      }
+    },
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "totalTokensFresh": true,
+    "skillsSnapshot": {
+      "skills": [
+        {
+          "name": "browser-automation"
+        },
+        {
+          "name": "canvas"
+        },
+        {
+          "name": "diagram-maker"
+        },
+        {
+          "name": "healthcheck"
+        },
+        {
+          "name": "meme-maker",
+          "requiredEnv": []
+        },
+        {
+          "name": "node-connect"
+        },
+        {
+          "name": "node-inspect-debugger",
+          "requiredEnv": []
+        },
+        {
+          "name": "notion",
+          "primaryEnv": "NOTION_API_TOKEN",
+          "requiredEnv": []
+        },
+        {
+          "name": "python-debugpy",
+          "requiredEnv": []
+        },
+        {
+          "name": "skill-creator"
+        },
+        {
+          "name": "spike"
+        },
+        {
+          "name": "taskflow"
+        },
+        {
+          "name": "taskflow-inbox-triage"
+        },
+        {
+          "name": "weather"
+        }
+      ],
+      "version": 0,
+      "promptRef": {
+        "version": 1,
+        "algorithm": "sha256",
+        "hash": "6108600380d24656d1b550aec8d34bc54bce1efbab2648d08bbbced308628555",
+        "bytes": 4552
+      }
+    },
+    "status": "done",
+    "startedAt": 1781369881132,
+    "contextTokens": 40960,
+    "inputTokens": 22818,
+    "outputTokens": 59,
+    "estimatedCostUsd": 0,
+    "totalTokens": 11450,
+    "endedAt": 1781369891191,
+    "runtimeMs": 10059
+  }
+}

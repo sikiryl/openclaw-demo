@@ -1,0 +1,6 @@
+{
+  "traceSchema": "openclaw-trajectory-pointer",
+  "schemaVersion": 1,
+  "sessionId": "3d3dcf72-9e1a-405d-8b80-4d91c9a0d8a3",
+  "runtimeFile": "/home/node/.openclaw/agents/executor/sessions/3d3dcf72-9e1a-405d-8b80-4d91c9a0d8a3.trajectory.jsonl"
+}

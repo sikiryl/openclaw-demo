@@ -1,0 +1,190 @@
+{
+  "gateway": {
+    "mode": "local",
+    "bind": "lan",
+    "controlUi": {
+      "allowedOrigins": [
+        "http://localhost:18789",
+        "http://127.0.0.1:18789"
+      ],
+      "dangerouslyDisableDeviceAuth": true
+    },
+    "auth": {
+      "mode": "token",
+      "token": "9c33dddea7140734dd41bd43dd8533aea670f943432241e2",
+      "rateLimit": {
+        "maxAttempts": 10000,
+        "windowMs": 60000,
+        "lockoutMs": 0,
+        "exemptLoopback": true
+      }
+    },
+    "port": 18789,
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    }
+  },
+  "meta": {
+    "lastTouchedVersion": "2026.6.6",
+    "lastTouchedAt": "2026-06-13T18:36:02.849Z"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "8963408647:AAGaVFLVpsJeFTci5AAnpswcWGyRDFJHrsk",
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        "1890857377"
+      ],
+      "actions": {
+        "sendMessage": true
+      },
+      "mediaMaxMb": 50
+    }
+  },
+  "agents": {
+    "defaults": {
+      "workspace": "/home/node/.openclaw/workspace",
+      "models": {
+        "ollama/qwen3:8b": {
+          "alias": "Qwen3"
+        }
+      },
+      "model": {
+        "primary": "ollama/qwen3:8b"
+      },
+      "compaction": {
+        "reserveTokensFloor": 4096
+      },
+      "mediaMaxMb": 50,
+      "subagents": {
+        "delegationMode": "prefer",
+        "runTimeoutSeconds": 300,
+        "maxConcurrent": 2
+      }
+    },
+    "list": [
+      {
+        "id": "planner",
+        "default": true,
+        "name": "Planner",
+        "workspace": "/home/node/.openclaw/workspace/planner",
+        "model": {
+          "primary": "ollama/qwen3:8b"
+        },
+        "tools": {
+          "profile": "messaging",
+          "alsoAllow": [
+            "sessions_spawn",
+            "sessions_yield",
+            "subagents",
+            "sessions_list",
+            "sessions_history",
+            "write",
+            "read",
+            "exec"
+          ]
+        },
+        "subagents": {
+          "allowAgents": [
+            "executor"
+          ],
+          "delegationMode": "prefer"
+        }
+      },
+      {
+        "id": "executor",
+        "name": "Executor",
+        "workspace": "/home/node/.openclaw/workspace/executor",
+        "model": {
+          "primary": "ollama/qwen3:8b"
+        },
+        "tools": {
+          "allow": ["write", "read", "exec"],
+          "deny": ["message", "sessions_send", "sessions_spawn", "sessions_list", "sessions_history", "sessions_yield", "subagents"],
+          "exec": {
+            "host": "gateway",
+            "security": "full",
+            "ask": "off"
+          }
+        }
+      }
+    ]
+  },
+  "bindings": [
+    {
+      "agentId": "planner",
+      "match": {
+        "channel": "telegram"
+      }
+    }
+  ],
+  "session": {
+    "dmScope": "per-channel-peer"
+  },
+  "plugins": {
+    "entries": {
+      "ollama": {
+        "enabled": true
+      }
+    }
+  },
+  "auth": {
+    "profiles": {
+      "ollama:default": {
+        "provider": "ollama",
+        "mode": "api_key"
+      }
+    }
+  },
+  "models": {
+    "mode": "merge",
+    "providers": {
+      "ollama": {
+        "apiKey": "OLLAMA_API_KEY",
+        "baseUrl": "http://host.docker.internal:11434",
+        "api": "ollama",
+        "timeoutSeconds": 300,
+        "models": [
+          {
+            "id": "qwen3:8b",
+            "name": "Qwen3 8b",
+            "contextWindow": 40960,
+            "maxTokens": 2048,
+            "input": ["text"]
+          },
+          {
+            "id": "x/flux2-klein:4b-fp8",
+            "name": "Flux2 Klein 4B (image gen, host only)",
+            "contextWindow": 4096,
+            "maxTokens": 1024,
+            "input": ["text", "image"]
+          }
+        ]
+      }
+    }
+  },
+  "skills": {
+    "install": {
+      "nodeManager": "npm"
+    }
+  },
+  "commands": {
+    "ownerAllowFrom": [
+      "telegram:1890857377"
+    ]
+  },
+  "tools": {
+    "exec": {
+      "host": "gateway",
+      "security": "full",
+      "ask": "off"
+    },
+    "subagents": {
+      "tools": {
+        "allow": ["write", "read", "exec", "process"]
+      }
+    }
+  }
+}

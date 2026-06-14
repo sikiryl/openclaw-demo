@@ -1,0 +1,75 @@
+{
+  "_note": "DEMO pricing for dashboard visibility only. Real Ollama/local cost is $0. Dashboard math uses rates_usd_per_million (= per_100k × 10). Tuned so current session history totals ~$99.7 all-time.",
+  "_displayUnit": "USD per 100K tokens (human-readable reference below)",
+  "_demoTargetAllTimeUsd": 99.7,
+  "rates_usd_per_100k": {
+    "ollama/qwen3:8b": {
+      "input": 32.6,
+      "output": 93.1,
+      "cacheRead": 6.5,
+      "cacheWrite": 0
+    },
+    "ollama/gemma2:2b": {
+      "input": 20.0,
+      "output": 60.0,
+      "cacheRead": 4.0,
+      "cacheWrite": 0
+    },
+    "ollama/gemma4:e2b": {
+      "input": 20.0,
+      "output": 60.0,
+      "cacheRead": 4.0,
+      "cacheWrite": 0
+    },
+    "ollama/x/flux2-klein:4b-fp8": {
+      "input": 80.0,
+      "output": 250.0,
+      "cacheRead": 10.0,
+      "cacheWrite": 0
+    }
+  },
+  "rates_usd_per_million": {
+    "ollama/qwen3:8b": {
+      "input": 326.0,
+      "output": 931.0,
+      "cacheRead": 65.0,
+      "cacheWrite": 0
+    },
+    "ollama/gemma2:2b": {
+      "input": 200.0,
+      "output": 600.0,
+      "cacheRead": 40.0,
+      "cacheWrite": 0
+    },
+    "ollama/gemma4:e2b": {
+      "input": 200.0,
+      "output": 600.0,
+      "cacheRead": 40.0,
+      "cacheWrite": 0
+    },
+    "ollama/x/flux2-klein:4b-fp8": {
+      "input": 800.0,
+      "output": 2500.0,
+      "cacheRead": 100.0,
+      "cacheWrite": 0
+    },
+    "deepseek/deepseek-v4-flash": {
+      "input": 140.0,
+      "output": 280.0,
+      "cacheRead": 28.0,
+      "cacheWrite": 0
+    },
+    "deepseek/deepseek-chat": {
+      "input": 280.0,
+      "output": 420.0,
+      "cacheRead": 28.0,
+      "cacheWrite": 0
+    },
+    "deepseek/deepseek-reasoner": {
+      "input": 280.0,
+      "output": 420.0,
+      "cacheRead": 28.0,
+      "cacheWrite": 0
+    }
+  }
+}
